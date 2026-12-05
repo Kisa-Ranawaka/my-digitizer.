@@ -291,12 +291,13 @@ with st.sidebar:
 
     st.header("3 · Datasets")
     for ds in list(ss.datasets):
-        c0, c1, c2 = st.columns([1, 6, 1], vertical_alignment="center")
+        c0, c1, c2 = st.columns([1, 5, 2], vertical_alignment="center")
         c0.markdown(ds["emoji"])
         ds["name"] = c1.text_input(f"Name of dataset {ds['id']}", value=ds["name"],
                                    key=f"name_{ds['id']}", label_visibility="collapsed")
-        c2.button("🗑️", key=f"del_{ds['id']}", help="Delete this dataset",
+        c2.button(":material/delete:", key=f"del_{ds['id']}", help="Delete this dataset",
                   on_click=delete_dataset, args=(ds["id"],))
+
     st.button("➕ Add dataset", on_click=add_dataset, use_container_width=True)
 
     ids = [d["id"] for d in ss.datasets]
